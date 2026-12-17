@@ -1,5 +1,4 @@
 import file_IO
-import time
 
 def add(user_action):
     """
