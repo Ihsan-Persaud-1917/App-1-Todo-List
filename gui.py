@@ -1,6 +1,12 @@
 import file_IO
 import PySimpleGUI as sg
 import time
+import os
+
+if not os.path.exists(file_IO.FILEPATH):
+    with open(file_IO.FILEPATH, 'w') as file:
+        pass
+
 
 sg.theme('Black')
 
@@ -8,7 +14,9 @@ clock = sg.Text('', key='clock')
 
 label = sg.Text('Type in a to-do')
 input_box = sg.InputText(tooltip='Enter todo', key="todo")
-add_button = sg.Button('Add', size='50')
+add_button = sg.Button('Add',
+                       mouseover_colors='LightBlue2',
+                       tooltip='Adds a todo to the list')
 
 list_box = sg.Listbox(values=file_IO.get_todos(),
                       key="todos",
@@ -17,7 +25,10 @@ list_box = sg.Listbox(values=file_IO.get_todos(),
 
 edit_button = sg.Button('Edit')
 
-complete_button = sg.Button('Complete')
+complete_button = sg.Button('Complete',
+                            mouseover_colors='LightBlue2',
+                            tooltip='Removes a todo from the list')
+
 complete_label = sg.Text(key='Complete_label')
 
 exit_button = sg.Button('Exit')
@@ -46,7 +57,7 @@ while True:
         case 'Add':
             new_todo = f"{values['todo']}"
             if new_todo == '':
-                sg.Popup('Please enter a todo')
+                sg.Popup('Please enter a todo', font=('Helvetica', 20))
             else:
                 new_todo = new_todo + '\n'
                 todos = file_IO.get_todos()

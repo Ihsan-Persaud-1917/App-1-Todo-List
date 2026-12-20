@@ -1,3 +1,6 @@
 __pycache__/
 todos.txt
 .venv/
+build/
+dist/
+gui.spec
