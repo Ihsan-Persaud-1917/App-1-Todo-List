@@ -49,9 +49,9 @@ while True:
         break
     
     window['clock'].update(value=time.strftime("%b %d, %Y %H:%M:%S"))
-    print(1, event)
-    print(2, values)
-    print(3, values['todos'])
+    # print(1, event)
+    # print(2, values)
+    # print(3, values['todos'])
 
     match event:
         case 'Add':
