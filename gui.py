@@ -12,14 +12,18 @@ list_box = sg.Listbox(values=file_IO.get_todos(),
 
 edit_button = sg.Button('Edit')
 
+complete_button = sg.Button('Complete')
+complete_label = sg.Text(key='Complete_label')
+
 exit_button = sg.Button('Exit')
 
 window = sg.Window('My To-Do App', 
                    layout=[[label], 
                            [input_box, add_button],
-                           [list_box, edit_button],
-                           [exit_button]],
-                   font=('Helvetica', 20))
+                           [list_box, edit_button, complete_button],
+                           [exit_button, complete_label]],
+                   font=('Helvetica', 20),
+                   size=[1000, 600])
 
 while True:
     event, values = window.read()
@@ -48,6 +52,16 @@ while True:
             
         case 'todos':
             window['todo'].update(value=values['todos'][0])
+            
+        case 'Complete':
+            todo_to_complete = values['todos'][0]
+            todos = file_IO.get_todos()
+            index = todos.index(todo_to_complete)
+            completed_todo = todos.pop(index).strip('\n')
+            file_IO.write_todos(todos)
+            window['todos'].update(values=todos)
+            
+            window['Complete_label'].update(value=f"{completed_todo} was completed!")
             
         case 'Exit':
             break
